@@ -1,0 +1,13 @@
+{
+  "id": "dev.chromacore-examples.plasma-gradient",
+  "name": "Plasma Gradient",
+  "description": "Example plugin: a triangle-wave blend between your two colours travelling along every device.",
+  "author": "CHROMA CORE examples",
+  "version": "1.0.0",
+  "api": "^1.0",
+  "kind": "effect",
+  "permissions": ["effects.render"],
+  "entry": "effect.wasm",
+  "entrySha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "license": "MIT"
+}

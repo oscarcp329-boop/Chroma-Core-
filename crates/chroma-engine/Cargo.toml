@@ -1,0 +1,35 @@
+[package]
+name = "chroma-engine"
+description = "CHROMA CORE runtime: device engine, profiles, sensors, audio, plugins"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+openrgb-sdk = { path = "../openrgb-sdk" }
+chroma-effects = { path = "../chroma-effects" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+sysinfo = "0.32"
+nvml-wrapper = "0.10"
+ureq = { version = "2", default-features = false, features = ["json"] }
+cpal = "0.15"
+rustfft = "6"
+wasmi = "0.40"
+semver = { version = "1", features = ["serde"] }
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }
+
+[dev-dependencies]
+wat = "1"
+tempfile = "3"
+
+[[example]]
+name = "pack_plugin"
