@@ -44,10 +44,10 @@ impl MonitorSettings {
         if !ok {
             self.lhm_url = "http://127.0.0.1:8085/data.json".into();
         }
-        self.interval_ms = self.interval_ms.clamp(500, 10_000);
         if self.interval_ms == 0 {
             self.interval_ms = 1000;
         }
+        self.interval_ms = self.interval_ms.clamp(500, 10_000);
         self
     }
 }

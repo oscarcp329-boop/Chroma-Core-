@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --accent-a: #7c3aed;
+  --accent-b: #2563eb;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-ink-950 text-zinc-200 font-sans antialiased select-none overflow-hidden;
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(124,58,237,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.08), transparent 60%);
+}
+
+* { scrollbar-width: thin; scrollbar-color: #2a2a36 transparent; }
+::selection { background: rgba(124,58,237,.45); }
+
+@layer components {
+  .card { @apply rounded-2xl border border-ink-700/70 bg-ink-850/80 shadow-card backdrop-blur-sm; }
+  .card-hover { @apply transition duration-200 hover:border-violet-500/40 hover:bg-ink-800/80; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 h-9 text-sm font-medium transition duration-150 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60; }
+  .btn-primary { @apply btn text-white bg-gradient-to-r from-violet-600 to-azure-600 hover:brightness-110 shadow-glow; }
+  .btn-ghost { @apply btn text-zinc-300 bg-ink-750 border border-ink-600/70 hover:bg-ink-700 hover:text-white; }
+  .btn-danger { @apply btn text-red-300 bg-red-500/10 border border-red-500/30 hover:bg-red-500/20; }
+  .btn-sm { @apply h-8 px-2.5 text-xs rounded-lg; }
+  .input { @apply h-9 w-full rounded-xl bg-ink-900 border border-ink-600/70 px-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500/70 focus:ring-2 focus:ring-violet-500/20 select-text; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-wider text-zinc-500; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium border; }
+  .page-title { @apply font-display text-2xl font-semibold tracking-tight text-white; }
+  .gradient-text { @apply bg-gradient-to-r from-violet-400 to-azure-400 bg-clip-text text-transparent; }
+}
+
+input[type="range"].slider { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 9999px; background: #1e1e28; outline: none; }
+input[type="range"].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 9999px; background: #fff; border: 3px solid #7c3aed; box-shadow: 0 0 0 4px rgba(124,58,237,.18); cursor: pointer; transition: transform .15s; }
+input[type="range"].slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+.react-colorful { width: 100% !important; height: 180px !important; }
+.react-colorful__saturation { border-radius: 14px 14px 0 0 !important; }
+.react-colorful__hue { height: 14px !important; border-radius: 0 0 14px 14px !important; }
+.react-colorful__pointer { width: 18px !important; height: 18px !important; }

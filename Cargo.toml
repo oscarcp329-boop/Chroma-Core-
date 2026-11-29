@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/openrgb-sdk", "crates/chroma-effects", "crates/chroma-engine"]
+members = ["crates/openrgb-sdk", "crates/chroma-effects", "crates/chroma-engine", "src-tauri"]
 
 [workspace.package]
 version = "0.1.0"

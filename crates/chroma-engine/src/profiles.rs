@@ -56,6 +56,12 @@ struct ExportFile {
     profile: Profile,
 }
 
+pub type LocalTime = chrono::DateTime<chrono::Local>;
+
+pub fn local_now() -> LocalTime {
+    chrono::Local::now()
+}
+
 pub fn now() -> String {
     chrono::Local::now().to_rfc3339()
 }

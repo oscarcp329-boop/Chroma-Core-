@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CHROMA CORE",
+  "version": "0.1.0",
+  "identifier": "com.chromacore.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "CHROMA CORE",
+        "width": 1320,
+        "height": 820,
+        "minWidth": 1080,
+        "minHeight": 680,
+        "decorations": false,
+        "transparent": false,
+        "center": true,
+        "backgroundColor": "#08080C"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "CHROMA CORE",
+    "category": "Utility",
+    "shortDescription": "RGB lighting control center",
+    "longDescription": "CHROMA CORE controls RGB devices through the OpenRGB SDK: effects, Global Sync, profiles, sensors, audio-reactive lighting and plugins.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": true,
+        "languages": ["English", "Spanish"]
+      },
+      "wix": { "language": ["en-US", "es-ES"] }
+    }
+  }
+}
