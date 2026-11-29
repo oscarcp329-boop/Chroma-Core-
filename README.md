@@ -16,6 +16,8 @@ y validados.
 └──────────────────────────────────────────────────────┘
 ```
 
+![Dashboard con Global Sync](docs/screenshots/dashboard-global-sync.png)
+
 ## Funcionalidades
 
 | Área | Estado | Notas |
