@@ -10,7 +10,8 @@ Estado al cerrar esta iteración. ✅ hecho y probado · 🟡 hecho, falta valid
 - Cliente propio (`crates/openrgb-sdk`) para protocolos 0–5 según la especificación oficial.
 - Negociación de versión (servidores v0 sin respuesta → v0), nombre de cliente, notificaciones, timeouts, límite de tamaño de paquete.
 - Supervisor con reconexión automática y backoff exponencial (1 s → 15 s).
-- Tests contra servidor de prueba en proceso + 🟡 validación contra OpenRGB oficial (ver informe de la sesión).
+- Tests contra servidor de prueba en proceso y ✅ validado contra OpenRGB 0.9 oficial (compilado desde el código fuente, dispositivos de depuración: placa, RAM, GPU, teclado matricial de 152 LEDs, tira ARGB de 60): negociación v4, lectura completa, escritura verificada por relectura, reconexión automática y Global Sync desde la UI.
+- Test reproducible en tu PC: `OPENRGB_LIVE=127.0.0.1:6742 cargo test -p openrgb-sdk --test live -- --ignored --nocapture`.
 
 ## Fase 3 — Detección y control de color ✅ / 🟡
 - Vista de dispositivo con información real, zonas, LEDs, modos y compatibilidad.
